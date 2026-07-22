@@ -24,14 +24,19 @@ Resultado: los labs son reproducibles y reutilizables.
 
 ### 002 - Entorno de desarrollo
 
-Decision: GitHub Codespaces.
+Decision: Docker Desktop local en Windows, con Python en un virtualenv (`.venv`).
 
-Contexto: el grupo no tiene instalaciones homogéneas (mix de macOS, Windows y Linux).
-Codespaces ofrece el mismo entorno para todos sin configuración local.
+Contexto: lab-01 requiere levantar servicios con Docker Compose y correr scripts Python.
+Prefiero trabajar en mi máquina local en lugar de depender de Codespaces y su límite de horas.
 
-Alternativas: Docker Desktop local, WSL2, máquina virtual.
+Alternativas: GitHub Codespaces (entorno homogéneo, sin setup local), WSL2 como entorno
+principal, máquina virtual Linux.
 
-Tradeoff: depende de conectividad y de los free-tier hours disponibles (60 hs/mes por cuenta).
-Con Docker local se trabaja offline y sin límite de tiempo.
+Tradeoff: el setup inicial es responsabilidad mía (Docker Desktop, Python, line endings en
+scripts `.sh`). En Windows los scripts bash se ejecutan vía Git Bash/WSL, no PowerShell nativo.
+A cambio, trabajo offline, sin límite de tiempo y con acceso directo a los puertos locales
+(5432, 9000, 9001, 6379).
 
-Resultado: Codespaces para las clases, Docker local como fallback documentado en el README.
+Resultado: entorno verificado con `docker compose up -d`, `scripts/check.sh` (16 OK) y pipeline
+lab-01 completo (`load_postgres.py`, `process_events.py`). Codespaces queda como alternativa
+documentada en `.devcontainer/` si el entorno local falla.
